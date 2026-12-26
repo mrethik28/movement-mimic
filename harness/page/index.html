@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Behavioral Harness Page</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <h1>Behavioral Harness Page</h1>
+      <nav class="toolbar" aria-label="actions">
+        <button type="button" data-testid="btn-action-a" id="btn-action-a">Action A</button>
+        <button type="button" data-testid="btn-action-b" id="btn-action-b">Action B</button>
+      </nav>
+    </header>
+
+    <main>
+      <article data-testid="article" id="article">
+        <h2>How behavioral telemetry is collected</h2>
+        <p>
+          Browsers emit a stream of input events: pointer movement, button state, key presses and
+          releases, wheel deltas, scroll position changes, and focus transitions. Each event carries
+          a high resolution timestamp, so the sequence captures both what happened and how fast it
+          happened. When those events are recorded on a page the researcher owns, they become a
+          controllable measurement surface rather than an opaque black box.
+        </p>
+        <p>
+          The first question is not whether a session looks human, but which fields are even
+          comparable across sources. A mouse-tracking dataset might sample at sixty hertz, while a
+          browser page records coalesced pointer events at whatever cadence the compositor happens
+          to deliver. Normalizing both into one schema is what makes later feature extraction and
+          statistical comparison possible without silent mismatches.
+        </p>
+        <p>
+          Pointer trajectories contain many layers of structure. A movement toward a target tends to
+          accelerate and then decelerate, often with small corrective submovements near the endpoint.
+          Humans also produce hand tremor and occasional overshoot, and they pause between distinct
+          actions. A scripted click that teleports directly to a coordinate or moves in a perfectly
+          straight line with constant speed carries none of that structure.
+        </p>
+        <p>
+          Keyboard telemetry has its own rhythm. Each key press has a dwell interval from keydown to
+          keyup and a flight interval from one key to the next. Common letter pairs are typed faster
+          than rare ones, word boundaries introduce longer pauses, and mistakes appear as bursts of
+          backspace. A form filled by assigning a string to an input field produces no key events at
+          all, while a scripted type with a fixed delay produces suspiciously uniform timing.
+        </p>
+        <p>
+          Scrolling mixes two different input devices. A mouse wheel delivers discrete deltas, while
+          a trackpad produces smooth momentum that decays over time. Reading behaviour adds another
+          layer: people pause at the bottom of the viewport, scroll partly down, then stop again as
+          they work through paragraphs. Instant jumps to an absolute scroll offset skip all of this
+          structure and stand out immediately in a telemetry trace.
+        </p>
+        <p>
+          Timing is the connecting thread. The delay before the first interaction after a page loads,
+          the time spent in each field, the pause before a submit button is pressed, and the overall
+          task duration all encode cognitive effort. These macro timings are harder to fake than a
+          single trajectory because they must stay consistent with the micro timings of pointer and
+          keyboard activity inside the same session.
+        </p>
+        <p>
+          Consistency across signals matters more than any single signal. A session with natural
+          mouse dynamics and superhuman typing is easier to flag than one that is moderately unusual
+          in every channel, because the mismatch between channels is itself informative. Detectors
+          therefore do not only ask whether each feature is plausible in isolation; they ask whether
+          the features agree with one another.
+        </p>
+        <p>
+          There is also a population-level effect. A single synthetic session may be hard to
+          distinguish from a single human session, but a thousand synthetic sessions drawn from one
+          fixed noise model can share a variance profile that no human group reproduces. Per-persona
+          variation is therefore not cosmetic; it is the difference between a generator that survives
+          one comparison and one that survives a distributional test.
+        </p>
+        <p>
+          Detector evaluation should reflect the operating point that practical systems care about.
+          Overall accuracy hides what happens at very low false-positive rates, where a single
+          misclassified human can cost far more than a missed bot. Reporting the true positive rate
+          at a one percent false positive rate, alongside the equal error rate and per-feature
+          distributional distances, gives a much clearer picture of where the separation comes from.
+        </p>
+        <p>
+          Reproducibility requires keeping the test surface small and known. If the page and the
+          detector are both controlled by the researcher, every classification decision can be traced
+          back to a recorded event in the canonical schema. That is the difference between measuring
+          a phenomenon and merely observing that some black box occasionally rejects a request.
+        </p>
+        <p>
+          The harness page below plays exactly that role. The article you are reading exists to make
+          the page tall enough to scroll; the form exists to exercise focus, typing, and click
+          sequences. Nothing on this page talks to a third party, stores data, or tries to detect
+          anything. Recording happens locally and only while the recorder has been explicitly told
+          to start.
+        </p>
+        <p>
+          When the same task is run by different agents, the resulting sessions share a task id and
+          a schema version. A naive agent produces the obvious signatures described above. Later,
+          parametric models will generate trajectories with acceleration profiles, submovements,
+          tremor, digraph timing, and reading pauses, and each model version will be scored against
+          the same detector with the same splits so that improvements are directly comparable.
+        </p>
+      </article>
+
+      <section id="form-section" aria-labelledby="form-heading">
+        <h2 id="form-heading">Task form</h2>
+        <form id="demo-form" novalidate>
+          <label for="input-name">Full name</label>
+          <input
+            id="input-name"
+            data-testid="input-name"
+            name="name"
+            type="text"
+            autocomplete="off"
+            spellcheck="false"
+          />
+
+          <label for="input-email">Email</label>
+          <input
+            id="input-email"
+            data-testid="input-email"
+            name="email"
+            type="email"
+            autocomplete="off"
+            spellcheck="false"
+          />
+
+          <label for="input-message">Message</label>
+          <textarea
+            id="input-message"
+            data-testid="input-message"
+            name="message"
+            rows="3"
+            spellcheck="false"
+          ></textarea>
+
+          <div class="form-actions">
+            <button type="submit" data-testid="btn-submit" id="btn-submit">Submit</button>
+          </div>
+        </form>
+        <output id="form-feedback" data-testid="form-feedback" aria-live="polite"></output>
+      </section>
+    </main>
+
+    <script src="./page.js"></script>
+    <script src="./recorder.js"></script>
+  </body>
+</html>

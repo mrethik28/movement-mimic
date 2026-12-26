@@ -1,0 +1,434 @@
+{
+  "keyboard": {
+    "counts": {
+      "train_human": 3040,
+      "train_synthetic": 3040,
+      "test_human": 1040,
+      "test_synthetic": 1040,
+      "test_personas": [
+        "s002",
+        "s007",
+        "s012",
+        "s017",
+        "s021",
+        "s026",
+        "s030",
+        "s034",
+        "s038",
+        "s042",
+        "s047",
+        "s051",
+        "s055"
+      ]
+    },
+    "metrics": {
+      "auc": 1.0,
+      "tpr_at_1pct_fpr": 1.0,
+      "eer": 0.0
+    },
+    "features": [
+      {
+        "feature": "total_duration_ms",
+        "ks": 1.0,
+        "wasserstein": 1815.008076923077,
+        "human_mean": 2745.0080769230767,
+        "synthetic_mean": 930.0
+      },
+      {
+        "feature": "keys_per_second",
+        "ks": 1.0,
+        "wasserstein": 7.438570551000534,
+        "human_mean": 4.389386438246777,
+        "synthetic_mean": 11.827956989247308
+      },
+      {
+        "feature": "dwell_mean_ms",
+        "ks": 1.0,
+        "wasserstein": 55.7701486013986,
+        "human_mean": 85.7701486013986,
+        "synthetic_mean": 30.0
+      },
+      {
+        "feature": "dwell_std_ms",
+        "ks": 1.0,
+        "wasserstein": 17.920492057210836,
+        "human_mean": 17.920492057210836,
+        "synthetic_mean": 0.0
+      },
+      {
+        "feature": "dwell_cv",
+        "ks": 1.0,
+        "wasserstein": 0.20923324058073164,
+        "human_mean": 0.20923324058073164,
+        "synthetic_mean": 0.0
+      },
+      {
+        "feature": "dwell_max_ms",
+        "ks": 1.0,
+        "wasserstein": 90.12663461538463,
+        "human_mean": 120.12663461538463,
+        "synthetic_mean": 30.0
+      },
+      {
+        "feature": "dwell_near_constant",
+        "ks": 1.0,
+        "wasserstein": 0.9497377622377623,
+        "human_mean": 0.05026223776223776,
+        "synthetic_mean": 1.0
+      },
+      {
+        "feature": "flight_std_ms",
+        "ks": 1.0,
+        "wasserstein": 164.2977761898701,
+        "human_mean": 164.29777618987012,
+        "synthetic_mean": 0.0
+      },
+      {
+        "feature": "flight_cv",
+        "ks": 1.0,
+        "wasserstein": 0.92194746888208,
+        "human_mean": 0.9219474688820799,
+        "synthetic_mean": 0.0
+      },
+      {
+        "feature": "flight_max_ms",
+        "ks": 1.0,
+        "wasserstein": 489.2968269230769,
+        "human_mean": 549.2968269230769,
+        "synthetic_mean": 60.0
+      },
+      {
+        "feature": "flight_near_constant",
+        "ks": 1.0,
+        "wasserstein": 0.9943269230769232,
+        "human_mean": 0.005673076923076923,
+        "synthetic_mean": 1.0
+      },
+      {
+        "feature": "down_down_mean_ms",
+        "ks": 1.0,
+        "wasserstein": 175.58721153846153,
+        "human_mean": 265.5872115384616,
+        "synthetic_mean": 90.0
+      },
+      {
+        "feature": "down_down_std_ms",
+        "ks": 1.0,
+        "wasserstein": 163.2775135082777,
+        "human_mean": 163.27751350827774,
+        "synthetic_mean": 0.0
+      },
+      {
+        "feature": "down_down_cv",
+        "ks": 1.0,
+        "wasserstein": 0.5811552424654302,
+        "human_mean": 0.5811552424654303,
+        "synthetic_mean": 0.0
+      },
+      {
+        "feature": "dwell_ms_pos1",
+        "ks": 1.0,
+        "wasserstein": 49.488076923076925,
+        "human_mean": 79.48807692307692,
+        "synthetic_mean": 30.0
+      },
+      {
+        "feature": "dwell_ms_pos5",
+        "ks": 1.0,
+        "wasserstein": 56.90846153846154,
+        "human_mean": 86.90846153846154,
+        "synthetic_mean": 30.0
+      },
+      {
+        "feature": "down_down_ms_pos4",
+        "ks": 1.0,
+        "wasserstein": 390.47365384615387,
+        "human_mean": 480.4736538461538,
+        "synthetic_mean": 90.0
+      },
+      {
+        "feature": "down_down_ms_pos5",
+        "ks": 1.0,
+        "wasserstein": 359.7028846153846,
+        "human_mean": 449.7028846153846,
+        "synthetic_mean": 90.0
+      },
+      {
+        "feature": "down_down_ms_pos10",
+        "ks": 1.0,
+        "wasserstein": 244.36374999999998,
+        "human_mean": 334.36375000000004,
+        "synthetic_mean": 90.0
+      },
+      {
+        "feature": "dwell_ms_pos0",
+        "ks": 0.9990384615384615,
+        "wasserstein": 64.40298076923077,
+        "human_mean": 94.38144230769232,
+        "synthetic_mean": 30.0
+      },
+      {
+        "feature": "dwell_ms_pos9",
+        "ks": 0.9990384615384615,
+        "wasserstein": 66.39221153846154,
+        "human_mean": 96.38432692307694,
+        "synthetic_mean": 30.0
+      },
+      {
+        "feature": "dwell_ms_pos4",
+        "ks": 0.9980769230769231,
+        "wasserstein": 45.5776923076923,
+        "human_mean": 75.52596153846154,
+        "synthetic_mean": 30.0
+      },
+      {
+        "feature": "down_down_ms_pos1",
+        "ks": 0.9980769230769231,
+        "wasserstein": 195.05673076923074,
+        "human_mean": 285.0286538461538,
+        "synthetic_mean": 90.0
+      },
+      {
+        "feature": "dwell_ms_pos8",
+        "ks": 0.9971153846153846,
+        "wasserstein": 56.94653846153848,
+        "human_mean": 86.8821153846154,
+        "synthetic_mean": 30.0
+      },
+      {
+        "feature": "dwell_ms_pos10",
+        "ks": 0.9971153846153846,
+        "wasserstein": 59.25211538461539,
+        "human_mean": 89.13596153846153,
+        "synthetic_mean": 30.0
+      },
+      {
+        "feature": "dwell_ms_pos3",
+        "ks": 0.9961538461538462,
+        "wasserstein": 52.38144230769231,
+        "human_mean": 82.28125,
+        "synthetic_mean": 30.0
+      },
+      {
+        "feature": "dwell_ms_pos6",
+        "ks": 0.9961538461538462,
+        "wasserstein": 55.284326923076925,
+        "human_mean": 85.18375,
+        "synthetic_mean": 30.0
+      },
+      {
+        "feature": "dwell_ms_pos7",
+        "ks": 0.9961538461538462,
+        "wasserstein": 60.332211538461536,
+        "human_mean": 90.2041346153846,
+        "synthetic_mean": 30.0
+      },
+      {
+        "feature": "dwell_ms_pos2",
+        "ks": 0.9923076923076923,
+        "wasserstein": 47.269999999999996,
+        "human_mean": 77.09615384615384,
+        "synthetic_mean": 30.0
+      },
+      {
+        "feature": "down_down_ms_pos6",
+        "ks": 0.989423076923077,
+        "wasserstein": 161.11086538461535,
+        "human_mean": 250.8860576923077,
+        "synthetic_mean": 90.0
+      },
+      {
+        "feature": "dwell_min_ms",
+        "ks": 0.9730769230769231,
+        "wasserstein": 29.619615384615386,
+        "human_mean": 58.887115384615385,
+        "synthetic_mean": 30.0
+      },
+      {
+        "feature": "down_down_ms_pos9",
+        "ks": 0.9663461538461539,
+        "wasserstein": 130.05923076923077,
+        "human_mean": 219.15134615384616,
+        "synthetic_mean": 90.0
+      },
+      {
+        "feature": "flight_mean_ms",
+        "ks": 0.9576923076923077,
+        "wasserstein": 121.16549038461537,
+        "human_mean": 180.1536442307692,
+        "synthetic_mean": 60.0
+      },
+      {
+        "feature": "down_down_ms_pos7",
+        "ks": 0.926923076923077,
+        "wasserstein": 60.663653846153835,
+        "human_mean": 148.58096153846154,
+        "synthetic_mean": 90.0
+      },
+      {
+        "feature": "flight_min_ms",
+        "ks": 0.9057692307692308,
+        "wasserstein": 50.80432692307693,
+        "human_mean": 13.300673076923074,
+        "synthetic_mean": 60.0
+      },
+      {
+        "feature": "down_down_ms_pos2",
+        "ks": 0.8980769230769231,
+        "wasserstein": 85.68740384615381,
+        "human_mean": 173.90471153846153,
+        "synthetic_mean": 90.0
+      },
+      {
+        "feature": "down_down_ms_pos3",
+        "ks": 0.8663461538461539,
+        "wasserstein": 71.97259615384615,
+        "human_mean": 158.62317307692308,
+        "synthetic_mean": 90.0
+      },
+      {
+        "feature": "down_down_ms_pos8",
+        "ks": 0.8211538461538461,
+        "wasserstein": 73.68846153846152,
+        "human_mean": 155.15692307692305,
+        "synthetic_mean": 90.0
+      },
+      {
+        "feature": "n_keys",
+        "ks": 0.0,
+        "wasserstein": 0.0,
+        "human_mean": 11.0,
+        "synthetic_mean": 11.0
+      }
+    ],
+    "dataset": "Killourhy & Maxion (CMU) fixed-password keystrokes",
+    "naive": "constant-keyboard (dwell=30 ms, flight=60 ms)"
+  },
+  "pointer": {
+    "counts": {
+      "train_human": 1058,
+      "train_synthetic": 1058,
+      "test_human": 446,
+      "test_synthetic": 446,
+      "test_personas": [
+        "user12",
+        "user21",
+        "user7"
+      ]
+    },
+    "metrics": {
+      "auc": 0.9997461239920369,
+      "tpr_at_1pct_fpr": 0.9887892376681614,
+      "eer": 0.010089686098654724
+    },
+    "features": [
+      {
+        "feature": "speed_std_px_s",
+        "ks": 0.9551569506726457,
+        "wasserstein": 4566.566997963863,
+        "human_mean": 4566.566997963862,
+        "synthetic_mean": 3.392448566856824e-12
+      },
+      {
+        "feature": "speed_cv",
+        "ks": 0.9551569506726457,
+        "wasserstein": 1.4400619111203274,
+        "human_mean": 1.4400619111203954,
+        "synthetic_mean": 6.830187637385213e-14
+      },
+      {
+        "feature": "mean_abs_turning_deg",
+        "ks": 0.9327354260089686,
+        "wasserstein": 34.7572259334386,
+        "human_mean": 34.757226128199825,
+        "synthetic_mean": 1.9476123176730057e-07
+      },
+      {
+        "feature": "path_efficiency",
+        "ks": 0.9304932735426009,
+        "wasserstein": 0.339308012985233,
+        "human_mean": 0.6204051564123065,
+        "synthetic_mean": 0.9596412556053812
+      },
+      {
+        "feature": "turning_std_deg",
+        "ks": 0.9170403587443946,
+        "wasserstein": 30.650534371477402,
+        "human_mean": 30.650534620286322,
+        "synthetic_mean": 2.488089218868696e-07
+      },
+      {
+        "feature": "mean_abs_accel_px_s2",
+        "ks": 0.905829596412556,
+        "wasserstein": 58077.59938795498,
+        "human_mean": 58077.59938795494,
+        "synthetic_mean": 4.5437293375282856e-11
+      },
+      {
+        "feature": "mean_speed_px_s",
+        "ks": 0.3228699551569506,
+        "wasserstein": 1678.2148779608322,
+        "human_mean": 1970.328960421644,
+        "synthetic_mean": 292.11408246081425
+      },
+      {
+        "feature": "path_length_px",
+        "ks": 0.2488789237668162,
+        "wasserstein": 405.37746029337745,
+        "human_mean": 673.5617651605586,
+        "synthetic_mean": 268.18430486718114
+      },
+      {
+        "feature": "displacement_px",
+        "ks": 0.0067264573991031446,
+        "wasserstein": 1.8265692478364717,
+        "human_mean": 270.01087411501766,
+        "synthetic_mean": 268.18430486718114
+      },
+      {
+        "feature": "n_pointer_samples",
+        "ks": 0.0,
+        "wasserstein": 0.0,
+        "human_mean": 18.760089686098656,
+        "synthetic_mean": 18.760089686098656
+      },
+      {
+        "feature": "duration_ms",
+        "ks": 0.0,
+        "wasserstein": 0.0,
+        "human_mean": 1412.5986547085201,
+        "synthetic_mean": 1412.5986547085201
+      },
+      {
+        "feature": "pause_fraction",
+        "ks": 0.0,
+        "wasserstein": 0.0,
+        "human_mean": 0.036621255502154185,
+        "synthetic_mean": 0.036621255502154185
+      },
+      {
+        "feature": "max_pause_ms",
+        "ks": 0.0,
+        "wasserstein": 0.0,
+        "human_mean": 220.32959641255604,
+        "synthetic_mean": 220.32959641255604
+      },
+      {
+        "feature": "interval_mean_ms",
+        "ks": 0.0,
+        "wasserstein": 0.0,
+        "human_mean": 103.74721378155138,
+        "synthetic_mean": 103.74721378155138
+      },
+      {
+        "feature": "interval_cv",
+        "ks": 0.0,
+        "wasserstein": 0.0,
+        "human_mean": 0.7570898841053483,
+        "synthetic_mean": 0.7570898841053483
+      }
+    ],
+    "dataset": "Balabit Mouse Dynamics Challenge (pointer strokes)",
+    "naive": "linear-pointer (paired timestamps, straight line, constant velocity)"
+  }
+}

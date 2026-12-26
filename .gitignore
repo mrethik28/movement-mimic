@@ -1,0 +1,9 @@
+node_modules/
+.venv/
+runs/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.uv/
+datasets/raw/
+dist/

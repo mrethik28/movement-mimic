@@ -1,0 +1,113 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://browser-behavior-research.local/schema/session.schema.json",
+  "title": "Behavioral Telemetry Session",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "id", "label", "source", "created_at", "events"],
+  "properties": {
+    "schema_version": { "const": "0.1.0" },
+    "id": { "type": "string", "minLength": 1 },
+    "label": { "enum": ["human", "synthetic"] },
+    "source": { "type": "string", "minLength": 1 },
+    "persona_id": { "type": ["string", "null"] },
+    "task_id": { "type": ["string", "null"] },
+    "created_at": { "type": "string", "format": "date-time" },
+    "viewport": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["width", "height"],
+      "properties": {
+        "width": { "type": "integer", "minimum": 1 },
+        "height": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "sampling_rate_hz": { "type": ["number", "null"], "exclusiveMinimum": 0 },
+    "metadata": { "type": "object" },
+    "events": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/event" }
+    }
+  },
+  "$defs": {
+    "event": {
+      "oneOf": [
+        { "$ref": "#/$defs/pointerEvent" },
+        { "$ref": "#/$defs/keyEvent" },
+        { "$ref": "#/$defs/wheelEvent" },
+        { "$ref": "#/$defs/scrollEvent" },
+        { "$ref": "#/$defs/clickEvent" },
+        { "$ref": "#/$defs/focusEvent" }
+      ]
+    },
+    "pointerEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["t_ms", "kind", "x", "y", "buttons"],
+      "properties": {
+        "t_ms": { "type": "number", "minimum": 0 },
+        "kind": { "const": "pointer" },
+        "x": { "type": "number" },
+        "y": { "type": "number" },
+        "buttons": { "type": "integer", "minimum": 0, "maximum": 31 },
+        "target_id": { "type": ["string", "null"] }
+      }
+    },
+    "keyEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["t_ms", "kind", "key", "phase"],
+      "properties": {
+        "t_ms": { "type": "number", "minimum": 0 },
+        "kind": { "const": "key" },
+        "key": { "type": "string" },
+        "phase": { "enum": ["down", "up"] },
+        "target_id": { "type": ["string", "null"] }
+      }
+    },
+    "wheelEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["t_ms", "kind", "dx", "dy"],
+      "properties": {
+        "t_ms": { "type": "number", "minimum": 0 },
+        "kind": { "const": "wheel" },
+        "dx": { "type": "number" },
+        "dy": { "type": "number" }
+      }
+    },
+    "scrollEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["t_ms", "kind", "scroll_x", "scroll_y"],
+      "properties": {
+        "t_ms": { "type": "number", "minimum": 0 },
+        "kind": { "const": "scroll" },
+        "scroll_x": { "type": "number" },
+        "scroll_y": { "type": "number" }
+      }
+    },
+    "clickEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["t_ms", "kind", "x", "y"],
+      "properties": {
+        "t_ms": { "type": "number", "minimum": 0 },
+        "kind": { "const": "click" },
+        "x": { "type": "number" },
+        "y": { "type": "number" },
+        "target_id": { "type": ["string", "null"] }
+      }
+    },
+    "focusEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["t_ms", "kind"],
+      "properties": {
+        "t_ms": { "type": "number", "minimum": 0 },
+        "kind": { "const": "focus" },
+        "target_id": { "type": ["string", "null"] }
+      }
+    }
+  }
+}

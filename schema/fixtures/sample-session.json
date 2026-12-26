@@ -1,0 +1,23 @@
+{
+  "schema_version": "0.1.0",
+  "id": "sample-0001",
+  "label": "synthetic",
+  "source": "fixture",
+  "persona_id": null,
+  "task_id": "basic-form-v1",
+  "created_at": "2026-12-26T00:00:00.000Z",
+  "viewport": { "width": 1280, "height": 800 },
+  "sampling_rate_hz": null,
+  "metadata": { "note": "schema fixture" },
+  "events": [
+    { "t_ms": 100.5, "kind": "pointer", "x": 120.0, "y": 80.0, "buttons": 0, "target_id": "btn-action-a" },
+    { "t_ms": 140.0, "kind": "pointer", "x": 120.0, "y": 80.0, "buttons": 1, "target_id": "btn-action-a" },
+    { "t_ms": 145.0, "kind": "pointer", "x": 120.0, "y": 80.0, "buttons": 0, "target_id": "btn-action-a" },
+    { "t_ms": 146.0, "kind": "click", "x": 120.0, "y": 80.0, "target_id": "btn-action-a" },
+    { "t_ms": 500.0, "kind": "focus", "target_id": "input-name" },
+    { "t_ms": 520.0, "kind": "key", "key": "A", "phase": "down", "target_id": "input-name" },
+    { "t_ms": 560.0, "kind": "key", "key": "A", "phase": "up", "target_id": "input-name" },
+    { "t_ms": 900.0, "kind": "wheel", "dx": 0.0, "dy": 120.0 },
+    { "t_ms": 950.0, "kind": "scroll", "scroll_x": 0.0, "scroll_y": 120.0 }
+  ]
+}
